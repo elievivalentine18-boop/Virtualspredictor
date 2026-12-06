@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07110d">
-  <meta name="description" content="Test your football knowledge with free quizzes, challenges and a local points leaderboard.">
+  <meta name="description" content="Explore football clubs, test your knowledge with free quizzes and track your learning progress."><meta name="robots" content="index,follow"><meta property="og:title" content="Virtuals Predictor — Football Quiz Arena"><meta property="og:description" content="Explore football teams and play free football trivia."><meta property="og:type" content="website">
   <title>Virtuals Predictor — Football Quiz Arena</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +21,7 @@
     <nav class="main-nav" aria-label="Main navigation">
       <button class="nav-link active" data-view="home">Overview</button>
       <button class="nav-link" data-view="play">Play quiz</button>
+      <button class="nav-link" data-view="teams">Teams</button>
       <button class="nav-link" data-view="leaderboard">Leaderboard</button>
       <button class="nav-link" data-view="admin">Question lab</button>
     </nav>
@@ -88,6 +89,13 @@
       </div>
     </section>
 
+
+    <section class="view" id="view-teams">
+      <div class="page-heading"><div><span class="eyebrow">CLUB DIRECTORY</span><h1>Explore football teams.</h1><p>Browse a starter collection of well-known clubs and the leagues they play in.</p></div><div class="mini-score"><small>TEAMS LISTED</small><b id="team-count">12</b></div></div>
+      <div class="team-toolbar"><label class="sr-only" for="team-search">Search teams</label><input id="team-search" class="select-field" type="search" placeholder="Search by club, country or league..." autocomplete="off"><span class="section-caption">Club facts · No live standings</span></div>
+      <div class="team-grid" id="team-grid"></div>
+      <p class="privacy-note">Club details are a starter reference directory. League membership and stadium information can change over time.</p>
+    </section>
     <section class="view" id="view-leaderboard">
       <div class="page-heading"><div><span class="eyebrow">THE SCOREBOARD</span><h1>Your progress, on display.</h1><p>Compare quiz scores saved on this device. No public accounts or cash prizes.</p></div><div class="mini-score"><small>YOUR RANK</small><b id="my-rank">—</b></div></div>
       <div class="panel leaderboard-panel"><div class="table-head"><span>PLAYER</span><span>ROUNDS</span><span>ACCURACY</span><span>POINTS</span></div><div id="leaderboard-list"></div><div class="empty-state hidden" id="leaderboard-empty">No scores yet. Play a quiz to put your name on the board.</div></div>
