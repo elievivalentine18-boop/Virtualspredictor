@@ -54,6 +54,7 @@
     document.querySelectorAll("[data-view].nav-link").forEach((button) => button.classList.toggle("active", button.dataset.view === name));
     if (name === "home") renderStats();
     if (name === "leaderboard") renderLeaderboard();
+    if (name === "teams") renderTeams($("#team-search")?.value || "");
     if (name === "admin") renderCustomQuestions();
     if (name === "play") $("#play-points").textContent = stats.points;
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -83,6 +84,30 @@
     select.innerHTML = '<option value="All">All categories</option>' + categories.map((c) => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join("");
     select.value = categories.includes(selected) ? selected : "All";
   }
+
+  const teams = [
+    {name:"Manchester United",country:"England",league:"Premier League",stadium:"Old Trafford",tag:"MU"},
+    {name:"Liverpool",country:"England",league:"Premier League",stadium:"Anfield",tag:"LFC"},
+    {name:"Arsenal",country:"England",league:"Premier League",stadium:"Emirates Stadium",tag:"AFC"},
+    {name:"Chelsea",country:"England",league:"Premier League",stadium:"Stamford Bridge",tag:"CFC"},
+    {name:"Manchester City",country:"England",league:"Premier League",stadium:"Etihad Stadium",tag:"MC"},
+    {name:"Real Madrid",country:"Spain",league:"La Liga",stadium:"Santiago Bernabéu",tag:"RM"},
+    {name:"Atlético Madrid",country:"Spain",league:"La Liga",stadium:"Riyadh Air Metropolitano",tag:"ATM"},
+    {name:"Bayern Munich",country:"Germany",league:"Bundesliga",stadium:"Allianz Arena",tag:"FCB"},
+    {name:"Borussia Dortmund",country:"Germany",league:"Bundesliga",stadium:"Signal Iduna Park",tag:"BVB"},
+    {name:"Paris Saint-Germain",country:"France",league:"Ligue 1",stadium:"Parc des Princes",tag:"PSG"},
+    {name:"Juventus",country:"Italy",league:"Serie A",stadium:"Allianz Stadium",tag:"JUV"},
+    {name:"Inter Milan",country:"Italy",league:"Serie A",stadium:"San Siro",tag:"INT"}
+  ];
+  function renderTeams(query = "") {
+    const grid = $("#team-grid");
+    if (!grid) return;
+    const term = query.trim().toLowerCase();
+    const filtered = teams.filter((team) => [team.name, team.country, team.league, team.stadium].some((value) => value.toLowerCase().includes(term)));
+    $("#team-count").textContent = filtered.length;
+    grid.innerHTML = filtered.length ? filtered.map((team) => '<article class="team-card"><div class="team-mark">' + escapeHtml(team.tag) + '</div><div class="team-info"><h2>' + escapeHtml(team.name) + '</h2><p>' + escapeHtml(team.league) + ' · ' + escapeHtml(team.country) + '</p><small>Home ground: ' + escapeHtml(team.stadium) + '</small></div></article>').join("") : '<div class="empty-state">No teams match that search. Try another club or league.</div>';
+  }
+
   function renderStats() {
     $("#stat-points").textContent = stats.points;
     $("#stat-played").textContent = stats.played;
@@ -230,6 +255,7 @@
       $("#quiz-result").classList.add("hidden");
     }
   });
+  $("#team-search").addEventListener("input", (event) => renderTeams(event.target.value));
   $("#start-quiz").addEventListener("click", startQuiz);
   $("#next-question").addEventListener("click", nextQuestion);
   $("#play-again").addEventListener("click", () => {
@@ -242,6 +268,7 @@
     if (!customQuestions.length || !window.confirm("Remove all custom questions from this browser?")) return;
     customQuestions = []; save(); loadQuestions(); renderCustomQuestions(); notify("Custom questions cleared.");
   });
+  renderTeams();
   setProfile();
   loadQuestions().then(renderStats);
   renderStats();
