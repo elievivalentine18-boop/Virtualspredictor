@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110d">
+  <meta name="description" content="Test your football knowledge with free quizzes, challenges and a local points leaderboard.">
+  <title>Virtuals Predictor — Football Quiz Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-view="home" aria-label="Virtuals Predictor home">
+      <span class="brand-mark">V<span>+</span></span>
+      <span>VIRTUALS <b>PREDICTOR</b><small>FOOTBALL QUIZ ARENA</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="home">Overview</button>
+      <button class="nav-link" data-view="play">Play quiz</button>
+      <button class="nav-link" data-view="leaderboard">Leaderboard</button>
+      <button class="nav-link" data-view="admin">Question lab</button>
+    </nav>
+    <div class="user-chip"><span class="online-dot"></span><span id="header-name">Guest player</span><span class="avatar" id="avatar">G</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> YOUR FOOTBALL KNOWLEDGE STARTS HERE</div>
+          <h1>Know the game.<br><em>Own the quiz.</em></h1>
+          <p>Put your football knowledge to the test. Learn the rules, explore world football and climb your personal leaderboard — all for fun.</p>
+          <div class="hero-actions"><button class="btn btn-primary" data-view="play">Start a quiz <span>↗</span></button><button class="btn btn-ghost" data-view="leaderboard">View leaderboard</button></div>
+          <div class="hero-note"><span class="tiny-check">✓</span> Free to play <span class="note-divider">·</span> No cash stakes <span class="note-divider">·</span> Learn as you play</div>
+        </div>
+        <div class="hero-art" aria-label="Football illustration">
+          <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+          <div class="football">⚽</div><div class="art-tag tag-top">MATCH IQ <b>↑</b></div><div class="art-tag tag-bottom"><span class="pulse-dot"></span> QUIZ MODE ACTIVE</div>
+          <div class="art-stat"><small>YOUR NEXT GOAL</small><strong>100 <i>PTS</i></strong><span>Knowledge points</span></div>
+        </div>
+      </div>
+
+      <div class="section-heading"><div><span class="eyebrow">PLAYER OVERVIEW</span><h2>Your stats at a glance</h2></div><span class="section-caption">Saved on this device</span></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">✦</span><span class="stat-label">TOTAL POINTS</span><strong id="stat-points">0</strong><small>Knowledge points earned</small></article>
+        <article class="stat-card"><span class="stat-icon">▣</span><span class="stat-label">QUIZZES PLAYED</span><strong id="stat-played">0</strong><small>Completed quiz rounds</small></article>
+        <article class="stat-card"><span class="stat-icon">◎</span><span class="stat-label">ACCURACY</span><strong id="stat-accuracy">0%</strong><small>Correct answers overall</small></article>
+        <article class="stat-card"><span class="stat-icon">↗</span><span class="stat-label">BEST STREAK</span><strong id="stat-streak">0</strong><small>Correct answers in a row</small></article>
+      </div>
+
+      <div class="section-heading categories-heading"><div><span class="eyebrow">PICK YOUR PLAYGROUND</span><h2>Explore categories</h2></div><button class="text-button" data-view="play">All quizzes ↗</button></div>
+      <div class="category-grid">
+        <button class="category-card" data-category="Rules"><span class="category-icon">📘</span><span><b>Rules of the game</b><small>Know the laws and calls</small></span><i>↗</i></button>
+        <button class="category-card" data-category="World Football"><span class="category-icon">🌍</span><span><b>World football</b><small>Big tournaments and history</small></span><i>↗</i></button>
+        <button class="category-card" data-category="Africa"><span class="category-icon">⭐</span><span><b>African football</b><small>Legends, nations and AFCON</small></span><i>↗</i></button>
+        <button class="category-card" data-category="Tactics"><span class="category-icon">🧠</span><span><b>Football tactics</b><small>Formations and terminology</small></span><i>↗</i></button>
+      </div>
+      <footer class="footer"><span>© 2026 Virtuals Predictor</span><span>Built for fans. Powered by knowledge.</span></footer>
+    </section>
+
+    <section class="view" id="view-play">
+      <div class="page-heading"><div><span class="eyebrow">THE QUIZ ARENA</span><h1>Choose your challenge.</h1><p>Ten questions. One round. Earn points by getting answers right.</p></div><div class="mini-score"><small>YOUR POINTS</small><b id="play-points">0</b></div></div>
+      <div id="quiz-setup" class="panel setup-panel">
+        <div class="setup-intro"><div class="setup-symbol">⚽</div><div><h2>Ready to test your match IQ?</h2><p>Choose a category and difficulty. Every correct answer earns 10 points.</p></div></div>
+        <label class="field-label" for="category-select">CATEGORY</label><select id="category-select" class="select-field"><option value="All">All categories</option></select>
+        <label class="field-label" for="difficulty-select">DIFFICULTY</label><select id="difficulty-select" class="select-field"><option value="All">Mixed difficulty</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+        <div class="round-info"><span>◷ 15 seconds per question</span><span>✦ 10 points per correct answer</span><span>▤ 10 questions per round</span></div>
+        <button class="btn btn-primary full-btn" id="start-quiz">Start challenge <span>↗</span></button>
+      </div>
+      <div id="quiz-stage" class="panel quiz-panel hidden">
+        <div class="quiz-top"><span id="question-counter">QUESTION 01 / 10</span><span class="timer" id="timer">00:15</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="question-meta"><span class="pill" id="question-category">RULES</span><span class="pill pill-muted" id="question-difficulty">EASY</span></div>
+        <h2 id="question-text">Question text goes here?</h2>
+        <div class="answer-list" id="answer-list"></div>
+        <div class="feedback hidden" id="feedback"></div>
+        <div class="quiz-bottom"><span id="round-score">Round points: 0</span><button class="btn btn-primary" id="next-question" disabled>Next question →</button></div>
+      </div>
+      <div id="quiz-result" class="panel result-panel hidden">
+        <div class="result-icon">🏆</div><span class="eyebrow">ROUND COMPLETE</span><h2 id="result-title">Great effort!</h2><p id="result-message">You completed your quiz.</p>
+        <div class="result-score"><strong id="result-points">0</strong><span>POINTS EARNED</span></div>
+        <div class="result-breakdown"><div><b id="result-correct">0/10</b><small>Correct answers</small></div><div><b id="result-accuracy">0%</b><small>Accuracy</small></div><div><b id="result-best">0</b><small>Best streak</small></div></div>
+        <div class="hero-actions centered"><button class="btn btn-primary" id="play-again">Play again ↗</button><button class="btn btn-ghost" data-view="leaderboard">Leaderboard</button></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-leaderboard">
+      <div class="page-heading"><div><span class="eyebrow">THE SCOREBOARD</span><h1>Your progress, on display.</h1><p>Compare quiz scores saved on this device. No public accounts or cash prizes.</p></div><div class="mini-score"><small>YOUR RANK</small><b id="my-rank">—</b></div></div>
+      <div class="panel leaderboard-panel"><div class="table-head"><span>PLAYER</span><span>ROUNDS</span><span>ACCURACY</span><span>POINTS</span></div><div id="leaderboard-list"></div><div class="empty-state hidden" id="leaderboard-empty">No scores yet. Play a quiz to put your name on the board.</div></div>
+      <p class="privacy-note">This is a local leaderboard. Scores are stored in your browser and are not shared with other devices.</p>
+    </section>
+
+    <section class="view" id="view-admin">
+      <div class="page-heading"><div><span class="eyebrow">CONTENT TOOLS</span><h1>Question lab.</h1><p>Add custom trivia questions for this browser's quiz library.</p></div><span class="local-badge">LOCAL DEMO</span></div>
+      <div class="admin-grid">
+        <form class="panel admin-form" id="question-form">
+          <h2>Add a question</h2><p>Custom questions are saved only on this device.</p>
+          <label class="field-label" for="new-question">QUESTION</label><textarea id="new-question" class="select-field" rows="3" required placeholder="Write your football question..."></textarea>
+          <label class="field-label" for="new-category">CATEGORY</label><select id="new-category" class="select-field"><option>Rules</option><option>World Football</option><option>Africa</option><option>Tactics</option></select>
+          <label class="field-label" for="new-difficulty">DIFFICULTY</label><select id="new-difficulty" class="select-field"><option>Easy</option><option>Medium</option><option>Hard</option></select>
+          <div class="options-grid"><div><label class="field-label" for="option-0">OPTION A</label><input id="option-0" class="select-field" required></div><div><label class="field-label" for="option-1">OPTION B</label><input id="option-1" class="select-field" required></div><div><label class="field-label" for="option-2">OPTION C</label><input id="option-2" class="select-field" required></div><div><label class="field-label" for="option-3">OPTION D</label><input id="option-3" class="select-field" required></div></div>
+          <label class="field-label" for="correct-option">CORRECT ANSWER</label><select id="correct-option" class="select-field"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+          <label class="field-label" for="new-explanation">EXPLANATION (OPTIONAL)</label><input id="new-explanation" class="select-field" placeholder="Explain the correct answer">
+          <button class="btn btn-primary full-btn" type="submit">Add to quiz library +</button><div class="form-message" id="admin-message" role="status"></div>
+        </form>
+        <div class="panel question-list-panel"><div class="list-title"><div><h2>Custom questions</h2><p id="custom-count">0 questions added</p></div><button class="text-button" id="clear-custom">Clear all</button></div><div id="custom-question-list" class="custom-question-list"></div></div>
+      </div>
+      <p class="privacy-note">The Question Lab is a local demo tool, not a secure administrator account system. Do not enter private information.</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
